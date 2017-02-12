@@ -1,4 +1,4 @@
-namespace Construktion.Tests.Acceptance
+namespace Construktion.Tests.Blueprints.Acceptance
 {
     using System;
     using Shouldly;

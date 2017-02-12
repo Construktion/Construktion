@@ -1,6 +1,6 @@
 ﻿// ReSharper disable ClassNeverInstantiated.Local
 // ReSharper disable ArrangeTypeMemberModifiers
-namespace Construktion.Tests.Acceptance
+namespace Construktion.Tests.Blueprints.Acceptance
 {
     using Shouldly;
     using Xunit;
