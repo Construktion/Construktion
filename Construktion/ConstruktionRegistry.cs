@@ -24,6 +24,56 @@ namespace Construktion
         }
 
         /// <summary>
+        /// Configure the blueprints added to the pipeline, for example:
+        /// <code>
+        /// registry.Blueprints.Add(blueprint).Add&lt;CustomBlueprint&gt;();
+        /// </code>
+        /// The flat methods such as <see cref="AddBlueprint(Blueprint)"/> remain available.
+        /// </summary>
+        public BlueprintsBuilder Blueprints => new BlueprintsBuilder(this);
+
+        /// <summary>
+        /// Configure how properties are constructed or omitted, for example:
+        /// <code>
+        /// registry.Properties.OmitIds().ConstructUsing(p =&gt; p.Name == "IsActive", () =&gt; true);
+        /// </code>
+        /// The flat methods such as <see cref="OmitProperties(Type)"/> remain available.
+        /// </summary>
+        public PropertiesBuilder Properties => new PropertiesBuilder(this);
+
+        /// <summary>
+        /// Configure scalar constants, for example:
+        /// <code>
+        /// registry.Constants.ThrowOnRecursion(true).EnumerableCount(5);
+        /// </code>
+        /// The flat methods such as <see cref="EnumerableCount(int)"/> remain available.
+        /// </summary>
+        public ConstantsBuilder Constants => new ConstantsBuilder(this);
+
+        /// <summary>
+        /// Register type substitutions and scoped instances, for example:
+        /// <code>
+        /// registry.Types.Register&lt;IService, Service&gt;();
+        /// </code>
+        /// The flat methods such as <see cref="Register{TContract, TImplementation}()"/> remain available.
+        /// </summary>
+        public TypesBuilder Types => new TypesBuilder(this);
+
+        /// <summary>
+        /// Alias for <see cref="Types"/>.
+        /// </summary>
+        public TypesBuilder Registrations => Types;
+
+        /// <summary>
+        /// Configure which constructor is used to construct objects, for example:
+        /// <code>
+        /// registry.Constructors.UseGreedyCtor();
+        /// </code>
+        /// The flat methods such as <see cref="UseGreedyCtor()"/> remain available.
+        /// </summary>
+        public ConstructorsBuilder Constructors => new ConstructorsBuilder(this);
+
+        /// <summary>
         /// Add a custom blueprint to the pipeline that will construct an object.
         /// </summary>
         /// <param name="blueprint"></param>

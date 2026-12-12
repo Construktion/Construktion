@@ -62,14 +62,31 @@ public class CustomRegistry : ConstruktionRegistry
 {
     public CustomRegistry()
     {
-        AddBlueprint<CustomBlueprint>();
-        OmitIds();
-        OmitProperties(typeof(List<>));
-        Register<IService, Service>();
+        Blueprints.Add<CustomBlueprint>();
+        Properties.OmitIds();
+        Properties.Omit(typeof(List<>));
+        Types.Register<IService, Service>();
         //other blueprints and customization options
     }   
 }
 ```
+
+Configuration methods are grouped under top level properties on the registry:
+`Blueprints` (Add/AddBlueprint, exit blueprints, attribute and email blueprints),
+`Properties` (Omit/OmitIds, ConstructUsing, private setter selection),
+`Constants` (ThrowOnRecursion, EnumerableCount, RecursionLimit, MaxDepth),
+`Types` (Register, UseInstance) and `Constructors` (UseGreedyCtor, UseModestCtor).
+Calls can be chained within a group and across groups:
+
+```c#
+var registry = new ConstruktionRegistry(x => x.Blueprints.Add<CustomBlueprint>()
+                                                          .Properties.OmitIds()
+                                                          .Constants.EnumerableCount(5));
+```
+
+The original flat methods (`AddBlueprint`, `OmitProperties`, `EnumerableCount`, and so on)
+remain available for backwards compatibility.
+
 The [wiki](https://github.com/Construktion/Construktion/wiki) contains full details and documentation. 
 
 Questions and Comments
