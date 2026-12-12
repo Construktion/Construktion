@@ -276,6 +276,37 @@ namespace Construktion
         }
 
         /// <summary>
+        /// Modify a constructed value using the supplied function when the
+        /// property matches the convention. This is shorthand for adding an
+        /// exit blueprint: the value is first constructed by the pipeline
+        /// and then passed through the modifier.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="convention"></param>
+        /// <param name="modifier"></param>
+        /// <returns></returns>
+        public ConstruktionRegistry Modify<T>(Func<PropertyInfo, bool> convention, Func<T, T> modifier)
+        {
+            _settings.Apply(new ValueModifierBlueprint<T>(convention, modifier));
+            return this;
+        }
+
+        /// <summary>
+        /// Modify every constructed value of type T using the supplied
+        /// function. This is shorthand for adding an exit blueprint: the
+        /// value is first constructed by the pipeline and then passed
+        /// through the modifier.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="modifier"></param>
+        /// <returns></returns>
+        public ConstruktionRegistry Modify<T>(Func<T, T> modifier)
+        {
+            _settings.Apply(new ValueModifierBlueprint<T>(modifier));
+            return this;
+        }
+
+        /// <summary>
         /// Add an exit blueprint to the pipeline. These blueprints are called 
         /// at the end of the chain after all regular blueprints. They receive
         /// a fully constructed object and are the final chance to  alter the
